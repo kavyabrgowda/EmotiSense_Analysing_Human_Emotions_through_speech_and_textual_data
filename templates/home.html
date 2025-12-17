@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detection Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f4f7fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 40px 60px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #555;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            color: #fff;
+            background-color: #4CAF50;
+            border-radius: 8px;
+            margin: 10px;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .emoji-bg {
+            position: absolute;
+            opacity: 0.08;
+            animation: floatXY 10s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes floatXY {
+            0% {
+                transform: translate(0, 0);
+            }
+            25% {
+                transform: translate(20px, -20px);
+            }
+            50% {
+                transform: translate(-20px, 20px);
+            }
+            75% {
+                transform: translate(10px, -10px);
+            }
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+        
+        body {
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        }
+        
+        h1 {
+            letter-spacing: 0.5px;
+        }
+        
+        .box,
+        .container {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Emotion Intelligence System</h1>
+        <p>Analyze emotions through AI-powered text and voice inputs</p>
+
+        <a href="/text" class="btn">Text Emotion Analysis</a>
+        <a href="/voice" class="btn">Voice Emotion Analysis</a>
+
+    </div>
+
+    <script>
+        const emojis = ['😊', '😢', '😡', '😍', '😱', '😌', '😂', '😭', '😤', '🤔', '😃', '😞', '😅', '😴', '😇', '🤩'];
+        for (let i = 0; i < 30; i++) {
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji-bg');
+            emoji.textContent = emojis[i % emojis.length];
+            emoji.style.top = `${Math.random() * 100}%`;
+            emoji.style.left = `${Math.random() * 100}%`;
+            emoji.style.fontSize = `${2 + Math.random() * 2}rem`;
+            emoji.style.animationDuration = `${8 + Math.random() * 5}s`;
+            emoji.style.animationDelay = `${Math.random() * 5}s`;
+            document.body.appendChild(emoji);
+        }
+    </script>
+</body>
+
+</html>
